@@ -1,0 +1,32 @@
+<header class="site-header" [class.scrolled]="scrolled()">
+  <div class="container bar">
+    <a routerLink="/" class="logo" (click)="closeMenu()">
+      <img class="logo-mark" src="assets/images/logo/even-cargo-icon.png" alt="" width="30" height="34" />
+      <span class="logo-text">Even<strong>Cargo</strong></span>
+    </a>
+
+    <nav class="nav-links" [class.open]="menuOpen()" aria-label="Primary">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
+      <a routerLink="/impact" routerLinkActive="active" (click)="closeMenu()">Our Impact</a>
+      <div class="nav-cta-mobile">
+        <a href="#partner" class="btn btn-outline-dark" (click)="closeMenu()">Partner With Us</a>
+        <a href="#contact" class="btn btn-primary" (click)="closeMenu()">Get In Touch</a>
+      </div>
+    </nav>
+
+    <div class="actions">
+      <a href="#partner" class="btn btn-outline-dark cta-desktop">Partner With Us</a>
+      <a href="#contact" class="btn btn-primary cta-desktop">Get In Touch</a>
+      <button
+        type="button"
+        class="menu-toggle"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="primary-nav"
+        aria-label="Toggle menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

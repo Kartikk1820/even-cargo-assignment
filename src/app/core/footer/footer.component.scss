@@ -1,0 +1,151 @@
+.site-footer {
+  background: var(--c-navy-900);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.closing {
+  text-align: center;
+  padding-block: clamp(3.5rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem);
+
+  h2 {
+    color: var(--c-white);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    max-width: 18ch;
+    margin-inline: auto;
+  }
+
+  p {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.72);
+  }
+}
+
+.closing-ctas {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+  padding-block: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-brand {
+  .footer-logo {
+    height: 84px;
+    width: auto;
+  }
+
+  p {
+    margin-top: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+    max-width: 30ch;
+  }
+}
+
+.footer-col {
+  h3 {
+    color: var(--c-white);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  a {
+    color: rgba(255, 255, 255, 0.65);
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--c-orange-400);
+    }
+  }
+}
+
+.social-row {
+  flex-direction: row !important;
+  gap: 0.75rem !important;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    &:hover {
+      border-color: var(--c-orange-400);
+      background: rgba(242, 153, 74, 0.12);
+    }
+  }
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-block: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+@media (max-width: 760px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .closing {
+    padding-block: clamp(2.75rem, 10vw, 3.5rem) 2rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.25rem;
+    padding-block: 2.25rem;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+    .footer-logo {
+      height: 60px;
+    }
+  }
+
+  // "Follow us" is always the last column — give it the full row so its
+  // icon row isn't squeezed into half-width next to an empty cell.
+  .footer-grid > .footer-col:last-child {
+    grid-column: 1 / -1;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}

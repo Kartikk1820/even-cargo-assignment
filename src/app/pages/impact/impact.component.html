@@ -1,0 +1,247 @@
+<!-- ============================= HERO ============================= -->
+<section class="impact-hero">
+  <div class="container" [appReveal]="0">
+    <span class="eyebrow">Our impact</span>
+    <h1>10 Years. Countless Journeys.</h1>
+    <p class="lead">
+      A decade of breaking barriers, building pathways and creating opportunities for women.
+    </p>
+    <p class="sub">
+      Our impact goes beyond employment numbers. It is reflected in the women who gained
+      mobility, the families whose incomes improved, the workplaces that became more inclusive
+      and the opportunities we helped open up.
+    </p>
+  </div>
+</section>
+
+<!-- ======================= IMPACT BY THE NUMBERS ===================== -->
+<section class="section numbers">
+  <div class="container">
+    <span class="eyebrow" appReveal>Our impact by the numbers</span>
+
+    <div class="numbers-grid">
+      <div class="numbers-cards">
+        @for (n of impactNumbers; track n.label; let i = $index) {
+          <div class="number-card" [appReveal]="i * 90">
+            <strong>
+              <app-stat-counter [end]="n.value" [suffix]="n.suffix ?? ''" [decimals]="n.decimals ?? 0"></app-stat-counter>
+              @if (n.unit) { <span class="unit">{{ n.unit }}</span> }
+            </strong>
+            <span>{{ n.label }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="footprint-panel" [appReveal]="180">
+        <h3>Even Cargo presence</h3>
+        <p>Our employment footprint spans cities and communities across India, including:</p>
+        <ul class="city-cloud">
+          @for (city of footprintCities; track city) {
+            <li>{{ city }}</li>
+          }
+          <li class="more">+ more across India</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== MOBILITY: FIRST STEP ======================= -->
+<section class="section mobility">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">Mobility: the first step towards employment</span>
+      <h2>Before women can earn, they must be able to move.</h2>
+      <p>
+        Our experience has shown that mobility is one of the most important barriers to women's
+        participation in employment. These numbers demonstrate why employment programmes need to
+        address barriers beyond conventional skilling.
+      </p>
+    </div>
+
+    <div class="bullet-grid four">
+      @for (s of mobilityStats; track s.copy; let i = $index) {
+        <div class="bullet-card" [appReveal]="i * 80">
+          <strong><app-stat-counter [end]="s.value" [suffix]="s.suffix"></app-stat-counter></strong>
+          <p>{{ s.copy }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- =================== WHEN WOMEN ENTER THE WORKFORCE ================= -->
+<section class="section workplace">
+  <div class="container">
+    <div class="section-head light" appReveal>
+      <span class="eyebrow eyebrow-light">When women enter the workforce, workplaces change</span>
+      <h2>We gathered the data. The data made the case.</h2>
+      <p>
+        Our experience across delivery operations showed measurable changes when women entered
+        the workforce — illustrating the contribution women can make to operational performance
+        and workplace culture.
+      </p>
+    </div>
+
+    <div class="bullet-grid three dark">
+      @for (s of workplaceStats; track s.copy; let i = $index) {
+        <div class="bullet-card" [appReveal]="i * 80">
+          <strong><app-stat-counter [end]="s.value" [suffix]="s.suffix"></app-stat-counter></strong>
+          <p>{{ s.copy }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ========================= BEYOND INCOME ============================ -->
+<section class="section agency">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">Beyond income: greater agency and independence</span>
+      <h2>Employment changes more than a woman's income. It changes her choices.</h2>
+      <p>The impact of employment extends beyond income to confidence, agency and participation in household decisions.</p>
+    </div>
+
+    <div class="bullet-grid three">
+      @for (s of agencyStats; track s.copy; let i = $index) {
+        <div class="bullet-card outline" [appReveal]="i * 80">
+          <strong><app-stat-counter [end]="s.value" [suffix]="s.suffix"></app-stat-counter></strong>
+          <p>{{ s.copy }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ====================== OUR EMPLOYMENT MODEL ======================== -->
+<section class="section model">
+  <div class="container">
+    <div class="section-head center" appReveal>
+      <span class="eyebrow">Our employment model</span>
+      <h2>From being unemployed and underconfident to skilled, employed and confident.</h2>
+    </div>
+
+    <ol class="model-steps">
+      @for (step of modelSteps; track step.title; let i = $index) {
+        <li class="model-step" [appReveal]="i * 70">
+          <span class="step-index">{{ i + 1 }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.copy }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- ========================= MAHILA ROZGAR MAAH ======================= -->
+<section class="section rozgar">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">Mahila Rozgar Maah</span>
+      <h2>Taking employment opportunities to women across India.</h2>
+      <p>
+        Launched in 2023, Mahila Rozgar Maah is Even Cargo's annual pan-India employment
+        mobilisation campaign, bringing together three stages:
+      </p>
+    </div>
+
+    <div class="rozgar-stages" appReveal>
+      <div class="stage">
+        <span class="stage-index">Mobilise</span>
+        <p>Community outreach and identification of women.</p>
+      </div>
+      <div class="stage-arrow" aria-hidden="true">&rarr;</div>
+      <div class="stage">
+        <span class="stage-index">Train</span>
+        <p>Industry-ready mobility and logistics training, supported by financial and digital literacy.</p>
+      </div>
+      <div class="stage-arrow" aria-hidden="true">&rarr;</div>
+      <div class="stage">
+        <span class="stage-index">Place</span>
+        <p>Employer matching, documentation, onboarding and post-placement support.</p>
+      </div>
+    </div>
+
+    <div class="rozgar-chart" [appReveal]="120">
+      <h3>Campaign reach, edition over edition</h3>
+      <p class="chart-note">Women reached through mobilisation — distinct from women actually employed.</p>
+      <div class="chart-bars">
+        @for (e of campaignEditions; track e.edition) {
+          <div class="chart-bar-wrap">
+            <div class="chart-bar" [style.height.%]="(e.reach / maxReach) * 100">
+              <span class="chart-value">{{ e.reach | number }}+</span>
+            </div>
+            <span class="chart-label">{{ e.edition }}</span>
+            <span class="chart-sub">{{ e.states }} state{{ e.states > 1 ? 's' : '' }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INSTITUTIONALISING INCLUSION ================= -->
+<section class="section inclusion">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">Institutionalising inclusion</span>
+      <h2>Equipping organisations to absorb more women into the workforce.</h2>
+      <p>Over the years, our work has expanded beyond direct employment to supporting organisations in building more inclusive workplaces.</p>
+    </div>
+
+    <div class="inclusion-grid">
+      @for (p of inclusionProjects; track p.partner; let i = $index) {
+        <article class="inclusion-card" [appReveal]="i * 90">
+          <div class="inclusion-tag">
+            <span class="year">{{ p.year }}</span>
+            <span class="partner">{{ p.partner }}</span>
+          </div>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.copy }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- =========================== WOMEN'S STORIES ======================== -->
+<section class="section stories">
+  <div class="container">
+    <div class="section-head center" appReveal>
+      <span class="eyebrow">Women's stories</span>
+      <h2>Every number has a story.</h2>
+      <p class="disclaimer">
+        Sample draft narratives, written to reflect the themes in this brief — to be replaced with
+        the real stories, quotes and portraits from Even Cargo's coffee-table book.
+      </p>
+    </div>
+
+    <div class="stories-grid">
+      @for (s of stories; track s.name; let i = $index) {
+        <article class="story-card" [appReveal]="(i % 3) * 90">
+          <div class="story-photo">
+            <img [src]="s.photo" [alt]="s.name + ', ' + s.location" loading="lazy" />
+          </div>
+          <div class="story-body">
+            <h3>{{ s.name }}<span>{{ s.location }}</span></h3>
+            <p class="narrative">{{ s.narrative }}</p>
+            <blockquote>&ldquo;{{ s.quote }}&rdquo;</blockquote>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CLOSING ============================= -->
+<section class="impact-closing">
+  <div class="container" appReveal>
+    <h2>Ten years of learning, building and opening doors for women in spaces where they were once unseen.</h2>
+    <p>Our journey continues. We want to take what we have learnt over the last decade and make the wider gig economy work for women.</p>
+    <div class="closing-ctas">
+      <a href="#partner" class="btn btn-primary">Partner With Us</a>
+      <a routerLink="/" class="btn btn-outline">Back to Home</a>
+    </div>
+  </div>
+</section>
